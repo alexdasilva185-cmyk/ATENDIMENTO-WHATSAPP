@@ -1,0 +1,6 @@
+{
+  "name": "Alex Contingência — Atendimento WhatsApp",
+  "description": "Página de redirecionamento automático para o atendimento oficial via WhatsApp da Alex Contingência.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
