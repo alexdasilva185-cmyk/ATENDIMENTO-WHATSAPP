@@ -13,7 +13,7 @@ export const WHATSAPP_CONFIG = {
   message: 'Olá! Vim pelo anúncio e gostaria de mais informações.',
 
   /** Tempo em segundos até o redirecionamento automático */
-  redirectDelaySeconds: 15,
+  redirectDelaySeconds: 3,
 } as const;
 
 /**
