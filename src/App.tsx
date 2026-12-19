@@ -12,6 +12,10 @@ const PROGRESS_DURATION_CLASSES: Record<number, string> = {
   8: '[animation-duration:8000ms]',
   9: '[animation-duration:9000ms]',
   10: '[animation-duration:10000ms]',
+  12: '[animation-duration:12000ms]',
+  15: '[animation-duration:15000ms]',
+  20: '[animation-duration:20000ms]',
+  30: '[animation-duration:30000ms]',
 };
 
 function BrandMonogram({ className }: { className?: string }) {
@@ -119,10 +123,10 @@ export default function App() {
       <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-5 py-10 sm:px-8 sm:py-16">
         <section
           aria-labelledby="redirect-heading"
-          className="w-full max-w-[440px] rounded-2xl border border-white/[0.08] bg-[#0C0C0E] p-7 sm:p-10"
+          className="w-full max-w-[440px] rounded-2xl border border-white/[0.08] bg-[#0C0C0E] p-7 text-center sm:p-10"
         >
           {/* Brand lockup */}
-          <div className="flex items-center gap-3.5">
+          <div className="flex items-center justify-center gap-3">
             <BrandMonogram className="h-9 w-9 shrink-0" />
             <span className="text-base font-semibold tracking-tight text-white sm:text-lg">
               {brandName}
@@ -137,7 +141,7 @@ export default function App() {
             >
               Redirecionando para o WhatsApp
             </h1>
-            <p className="mt-2.5 text-sm leading-relaxed text-neutral-400 sm:text-[15px]">
+            <p className="mx-auto mt-2.5 max-w-[34ch] text-sm leading-relaxed text-neutral-400 sm:text-[15px]">
               Aguarde um instante. Você será direcionado automaticamente para o nosso atendimento
               oficial.
             </p>
@@ -145,7 +149,7 @@ export default function App() {
 
           {/* Countdown & animated progress section */}
           <div className="mt-8 border-t border-white/[0.08] pt-7">
-            <div className="flex items-baseline justify-between gap-4" aria-live="polite">
+            <div className="flex flex-col items-center justify-center text-center" aria-live="polite">
               <span className="text-sm font-medium text-neutral-300">
                 {isRedirecting || secondsLeft === 0
                   ? 'Abrindo conversa no WhatsApp...'
@@ -153,21 +157,23 @@ export default function App() {
               </span>
 
               {!isRedirecting && secondsLeft > 0 ? (
-                <div className="flex items-baseline gap-1.5 shrink-0">
+                <div className="mt-3 flex items-baseline justify-center gap-2">
                   <span
                     key={secondsLeft}
-                    className="animate-countdown-tick text-3xl font-bold tabular-nums tracking-tight text-red-500 sm:text-4xl"
+                    className="animate-countdown-tick text-5xl leading-none font-bold tabular-nums tracking-tight text-red-500 sm:text-[3.25rem]"
                   >
                     {secondsLeft}
                   </span>
-                  <span className="text-xs font-medium text-neutral-400">
+                  <span className="text-sm font-medium text-neutral-400">
                     {secondsLeft === 1 ? 'segundo' : 'segundos'}
                   </span>
                 </div>
               ) : (
-                <span className="text-sm font-semibold tabular-nums text-red-500 shrink-0">
-                  0s
-                </span>
+                <div className="mt-3 flex items-baseline justify-center">
+                  <span className="text-4xl leading-none font-bold tabular-nums text-red-500">
+                    0s
+                  </span>
+                </div>
               )}
             </div>
 
@@ -178,7 +184,7 @@ export default function App() {
               aria-valuemin={0}
               aria-valuemax={redirectDelaySeconds}
               aria-valuenow={Math.max(0, redirectDelaySeconds - secondsLeft)}
-              className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]"
+              className="mt-5 h-1.5 w-full overflow-hidden rounded-full bg-white/[0.08]"
             >
               <div
                 className={`h-full w-full rounded-full bg-gradient-to-r from-red-700 via-red-600 to-red-500 animate-progress-fill ${progressDurationClass}`}
