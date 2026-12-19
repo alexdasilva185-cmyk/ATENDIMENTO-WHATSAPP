@@ -108,7 +108,7 @@ export const siteConfig: SiteConfig = {
 
   autoRedirect: {
     enabled: (env.VITE_AUTO_REDIRECT_ENABLED as string | undefined) !== 'false',
-    delaySeconds: Number(env.VITE_AUTO_REDIRECT_SECONDS) || 3,
+    delaySeconds: Number(env.VITE_AUTO_REDIRECT_SECONDS) || 5,
   },
 
   content: {
