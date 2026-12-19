@@ -2,52 +2,80 @@
 <html lang="pt-BR" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#050505" />
-    <title>Alex Contingência — Atendimento WhatsApp</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#080808" />
+    <meta name="robots" content="index, follow" />
+
+    <title>Alex Contingência — Atendimento Especializado via WhatsApp</title>
     <meta
       name="description"
-      content="Página de redirecionamento automático para o atendimento oficial via WhatsApp da Alex Contingência."
+      content="Atendimento especializado para sua operação digital. Consulte soluções, valores e condições comerciais da Alex Contingência diretamente pelo WhatsApp."
     />
-    <meta property="og:title" content="Alex Contingência — Atendimento WhatsApp" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+
+    <!-- Open Graph / Compartilhamento Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Alex Contingência" />
+    <meta property="og:title" content="Alex Contingência — Atendimento Especializado via WhatsApp" />
     <meta
       property="og:description"
-      content="Página de redirecionamento automático para o atendimento oficial via WhatsApp da Alex Contingência."
+      content="Consulte nossas soluções, valores e condições comerciais diretamente com nossa equipe pelo WhatsApp."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/src/assets/images/alex_contingencia_og_1797693106369.jpg" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="720" />
+    <meta property="og:image:alt" content="Alex Contingência — Atendimento especializado para sua operação digital" />
+
+    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Alex Contingência — Atendimento Especializado via WhatsApp" />
+    <meta
+      name="twitter:description"
+      content="Consulte nossas soluções, valores e condições comerciais diretamente com nossa equipe pelo WhatsApp."
+    />
+    <meta name="twitter:image" content="/src/assets/images/alex_contingencia_og_1797693106369.jpg" />
+
+    <!-- Tipografia Poppins otimizada -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <!-- Meta Pixel Code -->
-    <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '1187163430935240');
-      fbq('track', 'PageView');
+
+    <!-- Dados Estruturados Schema.org (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Alex Contingência",
+        "description": "Consultoria, estruturação técnica e suporte operacional para operações digitais com atendimento comercial via WhatsApp.",
+        "areaServed": "BR",
+        "availableLanguage": "Portuguese",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+55-51-99714-0970",
+          "availableLanguage": ["Portuguese"]
+        }
+      }
     </script>
-    <!-- End Meta Pixel Code -->
   </head>
-  <body class="bg-[#050505] text-white antialiased selection:bg-red-600/30 selection:text-white">
-    <noscript
-      ><img
+  <body class="bg-[#080808] text-white antialiased selection:bg-[#FF2020]/30 selection:text-white">
+    <noscript>
+      <img
         height="1"
         width="1"
-        style="display:none"
+        style="display: none"
         src="https://www.facebook.com/tr?id=1187163430935240&ev=PageView&noscript=1"
         alt=""
-    /></noscript>
+      />
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
-

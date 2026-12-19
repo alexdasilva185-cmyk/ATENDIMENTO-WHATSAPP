@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
+:root {
+  --brand-bg: #080808;
+  --brand-red: #ff2020;
+  --brand-white: #ffffff;
+  --brand-muted: #a1a1aa;
+  --brand-whatsapp: #25d366;
+}
+
 @theme {
   --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-brand-bg: var(--brand-bg);
+  --color-brand-red: var(--brand-red);
+  --color-brand-white: var(--brand-white);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-whatsapp: var(--brand-whatsapp);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #050505;
-    color: #ffffff;
+    background-color: var(--brand-bg);
+    color: var(--brand-white);
     color-scheme: dark;
+    scroll-behavior: smooth;
   }
 
   body {
     margin: 0;
     min-height: 100dvh;
-    background-color: #050505;
+    background-color: var(--brand-bg);
     letter-spacing: 0.01em;
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
-@keyframes progress-fill {
+/* Extremamente discreta: anel externo suave apenas com transform e opacity (GPU) */
+@keyframes cta-soft-pulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+}
+
+.animate-cta-pulse {
+  animation: cta-soft-pulse 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes redirect-progress {
   from {
     transform: scaleX(0);
   }
@@ -29,36 +62,22 @@
   }
 }
 
-@keyframes countdown-tick {
-  0% {
-    opacity: 0.4;
-    transform: translateY(-4px) scale(0.95);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.animate-progress-fill {
+.animate-redirect-progress {
   transform-origin: left center;
-  animation-name: progress-fill;
+  animation-name: redirect-progress;
   animation-timing-function: linear;
   animation-fill-mode: forwards;
   will-change: transform;
 }
 
-.animate-countdown-tick {
-  animation: countdown-tick 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-progress-fill {
-    animation-duration: 0.01ms !important;
-    transform: scaleX(1);
+  .animate-cta-pulse {
+    animation: none;
+    opacity: 0;
   }
 
-  .animate-countdown-tick {
-    animation: none;
+  .animate-redirect-progress {
+    animation-duration: 0.01ms !important;
+    transform: scaleX(1);
   }
 }
